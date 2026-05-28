@@ -127,7 +127,14 @@ if __name__ == '__main__':
         elif choice == "4":
             break
         
-
+def get_all_transactions():
+    conn = sqlite3.connect('wallet.db')
+    cursor = conn.cursor()
+    cursor.execute('''SELECT * FROM transactions''')
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
+    
 
             
             
