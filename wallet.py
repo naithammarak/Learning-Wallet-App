@@ -1,4 +1,5 @@
 
+
 import sqlite3
 import sys
 from datetime import datetime
@@ -78,54 +79,7 @@ def get_balance():
 if __name__ == '__main__':
     init_db()
     
-    while True:
-        print('wellcome to wallet app')
-        print('1.add transaction ')
-        print('2.view transaction')
-        print('3.get balance')
-        print('4.exit')
-        try:
-            choice = input('please choice 1-4: ')
-        except:
-            print('invalid input please choose between 1-4 ')
-            continue
-
-        if choice == "1":
-            
-            while True:
-                t_type = input('income or expense: ')
-
-                if t_type == "income" or t_type == "expense":
-                    break
-                else:
-                    print("invalid input")
-            while True:
-                try:
-                    amount = float(input("enter amount: "))
-                except:
-                    print("invalid input")
-                    continue
-                if amount > 0:
-                    break
-                else:
-                    print("amount must be grater than 0")
-                    
-            
-
-            
-            category = input('enter category: ')
-            note = input("note: ")
-
-            add_transaction(t_type,amount,category,note)
-
-        elif choice == "2":
-            view_transaction()
-        elif choice == "3":
-            print("the total balance is : ",get_balance())
-
-
-        elif choice == "4":
-            break
+ 
         
 def get_all_transactions():
     conn = sqlite3.connect('wallet.db')
@@ -136,6 +90,26 @@ def get_all_transactions():
     return rows
     
 
-            
-            
+def get_all_balance():
+    conn = sqlite3.connect('wallet.db')
+    cursor = conn.cursor()
+    cursor.execute('''SELECT 
+    (SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'income'),
+    (SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'expense')
+
+     ''')
+    result = cursor.fetchone()
+    
+    conn.close()
+    total_income = result[0]
+    total_expense = result[1]
+    total_balance = total_income - total_expense
+    return {
+        "total_income": total_income,
+        "total_expense": total_expense,
+        "total_balance": total_balance
+    }
+
+
+
         

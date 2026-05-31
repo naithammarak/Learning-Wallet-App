@@ -1,4 +1,5 @@
-body {
-    background-color: rgb(234, 234, 234);
-    
-}
+/* MAIN STYLESHEET - IMPORTS */
+@import url('/static/theme.css');
+@import url('/static/layout.css');
+@import url('/static/components.css');
+@import url('/static/transactions.css');
