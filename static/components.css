@@ -470,3 +470,337 @@ textarea {
     color: #fff;
 }
 
+/* ==========================================================================
+   FLOATING ACTION DOCK & BLUR MODAL WINDOWS
+   ========================================================================== */
+
+/* FLOATING QUICK ACTIONS BAR */
+.quick-actions-bar {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--card-border);
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    z-index: 100;
+    transition: var(--transition-smooth);
+}
+
+body:has(.theme-toggle:checked) .quick-actions-bar {
+    background: rgba(15, 23, 42, 0.45);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.quick-actions-bar:hover {
+    box-shadow: 0 16px 45px rgba(99, 102, 241, 0.16);
+    border-color: var(--card-border-glow);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: var(--font-primary);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.action-btn:hover {
+    color: var(--primary-color);
+    background: var(--item-bg-hover);
+}
+
+.action-btn i {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* POPUP MODAL OVERLAYS */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    position: relative;
+    width: 90%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* bounce zoom entry */
+    border: 1px solid var(--card-border);
+}
+
+/* Make lists and forms fit perfectly without horizontal scrollbar inside modals */
+.modal-card::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+.modal-card::-webkit-scrollbar-thumb {
+    background: var(--primary-glow);
+    border-radius: 10px;
+}
+
+.modal-card.modal-history {
+    max-width: 680px;
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--segmented-bg);
+    border: 1px solid var(--card-border);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+    z-index: 100;
+}
+
+.modal-close:hover {
+    color: var(--expense-color);
+    background: var(--expense-bg);
+    border-color: var(--expense-border);
+    transform: rotate(90deg);
+}
+
+.modal-close i {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* ==========================================================================
+   CREATIVE PIGGY BANK WIDGET (LUXURY GLASS DESIGN)
+   ========================================================================== */
+.piggy-bank-container {
+    perspective: 1000px;
+    margin-bottom: 1.5rem;
+}
+
+.piggy-bank-glass {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.piggy-bank-glass:hover {
+    border-color: var(--card-border-glow);
+    box-shadow: 0 16px 45px rgba(99, 102, 241, 0.08);
+}
+
+/* Coin slot above the pig */
+.piggy-bank-slot {
+    width: 32px;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 0.25rem;
+}
+
+body:has(.theme-toggle:checked) .piggy-bank-slot {
+    background: #0f172a;
+}
+
+/* Falling Gold Coin on Hover */
+.piggy-bank-coin {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, #fef08a, #eab308);
+    border-radius: 50%;
+    border: 1.5px solid #d97706;
+    top: 50px;
+    left: 50%;
+    transform: translate(-50%, -40px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Piggy bank illustration rendered in pure CSS shapes */
+.piggy-bank-illustration {
+    animation: bobbing 4s ease-in-out infinite;
+    margin: 1.25rem auto;
+    position: relative;
+    width: 130px;
+    height: 100px;
+}
+
+.piggy-body {
+    position: absolute;
+    width: 110px;
+    height: 85px;
+    background: linear-gradient(135deg, #ffe259 0%, #ffa751 100%);
+    border-radius: 55px / 45px;
+    left: 10px;
+    top: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1),
+                inset -5px -5px 12px rgba(0, 0, 0, 0.15),
+                inset 5px 5px 12px rgba(255, 255, 255, 0.5);
+}
+
+.piggy-ear {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #ffe259;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(45deg);
+    top: -8px;
+    left: 30px;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.1);
+}
+
+.piggy-eye {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #27272a;
+    border-radius: 50%;
+    top: 25px;
+    left: 20px;
+}
+
+.piggy-snout {
+    position: absolute;
+    width: 18px;
+    height: 22px;
+    background: linear-gradient(135deg, #ffa751, #f57d60);
+    border-radius: 8px;
+    left: -8px;
+    top: 30px;
+    box-shadow: inset 2px 2px 4px rgba(255,255,255,0.4);
+}
+
+.piggy-tail {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #ffa751;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    right: -6px;
+    top: 35px;
+    transform: rotate(45deg);
+}
+
+.piggy-leg-1, .piggy-leg-2 {
+    position: absolute;
+    width: 16px;
+    height: 20px;
+    background: #ffa751;
+    border-radius: 0 0 6px 6px;
+    bottom: -15px;
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,0.1);
+}
+
+.piggy-leg-1 { left: 30px; }
+.piggy-leg-2 { left: 70px; }
+
+/* Savings text */
+.piggy-bank-info {
+    margin-top: 0.5rem;
+    z-index: 2;
+}
+
+.piggy-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.piggy-amount {
+    font-size: 2.25rem;
+    font-weight: 800;
+    font-family: var(--font-primary);
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+/* Animations */
+@keyframes bobbing {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes drop-coin {
+    0% { transform: translate(-50%, -40px); opacity: 0; }
+    30% { transform: translate(-50%, -15px); opacity: 1; }
+    70% { transform: translate(-50%, 0px); opacity: 1; }
+    100% { transform: translate(-50%, 15px); opacity: 0; }
+}
+
+.piggy-bank-glass:hover .piggy-bank-coin {
+    animation: drop-coin 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+
+

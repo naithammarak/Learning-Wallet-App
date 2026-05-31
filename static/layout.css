@@ -319,3 +319,55 @@ body:has(.theme-toggle:checked) .glow-bg-2 {
     gap: 2rem;
 }
 
+/* ==========================================================================
+   MINIMALIST HEADER & LOGO REMOVAL
+   ========================================================================== */
+.minimalist-title {
+    font-family: var(--font-luxurious);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* ==========================================================================
+   CENTERED DASHBOARD LAYOUT
+   ========================================================================== */
+
+.dashboard-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 580px;
+    margin: 1.5rem auto 7rem auto; /* extra spacing at bottom for actions bar */
+    gap: 1.75rem;
+    width: 100%;
+    animation: slideInWorkspace 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dashboard-centered .piggy-bank-container {
+    width: 100%;
+}
+
+.dashboard-centered .stats-grid {
+    width: 100%;
+}
+
+@keyframes slideInWorkspace {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+

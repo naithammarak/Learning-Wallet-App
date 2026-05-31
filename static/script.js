@@ -1,34 +1,31 @@
+/**
+ * ==========================================================================
+ * ศูนย์กลางประสานงานระบบของแอปพลิเคชัน (Main App Orchestrator / Entrypoint)
+ * ==========================================================================
+ * ไฟล์นี้ทำหน้าที่นำเข้าโมดูลย่อยของระบบต่างๆ และประมวลผลการทำงานหลักร่วมกัน
+ * เมื่อโครงสร้างหน้าเว็บบนเบราว์เซอร์เตรียมพร้อมใช้งาน (DOMContentLoaded)
+ */
+
 import { loadTransactions } from "./Load-Transactions.js";
-import { show_balance } from "./Total-Balance.js"
-import { add_transaction_send} from "./Add-Transaction.js";
-loadTransactions();
-show_balance();
+import { show_balance } from "./Total-Balance.js";
+import { initModals } from "./Modals.js";
+import { initFilters } from "./Filters.js";
+import { initForm } from "./Add-Transaction.js";
 
-const send_btn = document.getElementById("transaction-form");
+// ทำงานเมื่อเว็บบราวเซอร์ทำการโหลด DOM สถาปัตยกรรมหลักเสร็จเรียบร้อย
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. เรียกคำนวณและแสดงยอดเงินออมทั้งหมดในกระปุกหมูทองและกล่องสถิติ
+    show_balance();
 
-send_btn.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    // 2. เรียกโหลดและสร้างแถบรายการประวัติธุรกรรมล่าสุดทั้งหมด
+    loadTransactions();
 
-    const result = await add_transaction_send();
+    // 3. เริ่มระบบเตรียมกลไกสลับป๊อปอัป Modals (Add Transaction / Recent Activity)
+    initModals();
 
-    if (result.message === "done!"){
-        send_btn.reset();
-        const container = document.getElementById("show-transactions");
-        container.innerHTML = "";
-        loadTransactions();
-        show_balance();
-    }
+    // 4. เริ่มระบบเตรียมกลไกคัดกรองข้อมูล (Filter Tabs & Category Pills)
+    initFilters();
+
+    // 5. เริ่มระบบการส่งแบบฟอร์มการออมและกรอกรายละเอียดเงิน
+    initForm();
 });
-
-export const tab_state = () => {
-    const filter_tab = document.querySelectorAll(".tab-btn");
-
-    filter_tab.forEach(button => {
-        button.addEventListener("click",(event)=> {
-            const filterType = event.currentTarget.dataset.filter;
-
-        });
-    });
-};
-
-

@@ -426,3 +426,40 @@ body:has(.theme-toggle:checked) .bar-icon.expense {
     }
 }
 
+/* ==========================================================================
+   ACTIVE CATEGORY PILLS & TRANSACTION DELETE BUTTONS
+   ========================================================================== */
+.category-pill.active {
+    background: var(--primary-color) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-delete-trans {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    margin-left: 0.75rem;
+    flex-shrink: 0;
+}
+
+.btn-delete-trans:hover {
+    color: var(--expense-color);
+    background: var(--expense-bg);
+}
+
+.btn-delete-trans i {
+    width: 1rem;
+    height: 1rem;
+}
+
+

@@ -3,37 +3,3 @@
 @import url('/static/layout.css');
 @import url('/static/components.css');
 @import url('/static/transactions.css');
-
-/* TRANSACTION LIST SCROLL & SQUEEZE PREVENTION OVERRIDES */
-.transaction-list {
-    max-height: 520px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-right: 0.5rem;
-}
-
-.transaction-bar,
-.transaction-item {
-    flex-shrink: 0; /* Prevents transactions from squeezing together when list grows */
-}
-
-/* CUSTOM SCROLLBAR OVERRIDES FOR VISIBILITY */
-.transaction-list::-webkit-scrollbar {
-    width: 6px;
-}
-
-.transaction-list::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.transaction-list::-webkit-scrollbar-thumb {
-    background: var(--primary-glow); /* Theme-adaptive visible indigo glow */
-    border-radius: 10px;
-    border: 1px solid transparent;
-}
-
-.transaction-list::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-color); /* Bright indigo accent on hover */
-}

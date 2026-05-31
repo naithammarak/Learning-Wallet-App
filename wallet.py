@@ -49,16 +49,16 @@ def add_transaction(t_type,amount,category,note=""):
     
 
 
-def view_transaction():
-    conn = sqlite3.connect('wallet.db')
-    cursor = conn.cursor()
-    cursor.execute('''SELECT * FROM transactions''')
-    rows = cursor.fetchall()
+# def view_transaction():
+#     conn = sqlite3.connect('wallet.db')
+#     cursor = conn.cursor()
+#     cursor.execute('''SELECT * FROM transactions''')
+#     rows = cursor.fetchall()
 
-    for row in rows:
-        print(row)
+#     for row in rows:
+#         print(row)
     
-    conn.close()
+#     conn.close()
 
 def get_balance():
     conn = sqlite3.connect('wallet.db')
@@ -88,14 +88,17 @@ def get_balance():
     
  
         
-def get_all_transactions():
+def get_all_transactions(t_type=None):
     conn = sqlite3.connect('wallet.db')
     cursor = conn.cursor()
-    cursor.execute('''SELECT * FROM transactions''')
+    if t_type and t_type != 'all':
+        cursor.execute('''SELECT * FROM transactions WHERE type = ?''', (t_type,))
+    else:
+        cursor.execute('''SELECT * FROM transactions''')
     rows = cursor.fetchall()
     conn.close()
     return rows
-    
+
 
 def get_all_balance():
     conn = sqlite3.connect('wallet.db')
@@ -116,6 +119,15 @@ def get_all_balance():
         "total_expense": total_expense,
         "total_balance": total_balance
     }
+
+
+def delete_transaction(t_id: int):
+    conn = sqlite3.connect('wallet.db')
+    cursor = conn.cursor()
+    cursor.execute('''DELETE FROM transactions WHERE id = ?''', (t_id,))
+    conn.commit()
+    conn.close()
+
 
 
 
