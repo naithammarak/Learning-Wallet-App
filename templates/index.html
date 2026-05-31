@@ -3,19 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/static/styles.css">
-    <title>Wallet App</title>
+    <title>AURA Wallet — Minimal & Premium Finance Manager</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display for luxurious touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean aesthetic icon designs -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link  rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <h1>Hi this is my first website</h1>
-    <div id="get-transactions">
-        <p >You transactions History:</p>
-        <div id="show-transactions">
-            
-        </div>
-       
+    <input type="checkbox" id="theme-toggle" class="theme-toggle" aria-label="Toggle light theme">
+    <div class="glow-bg"></div>
+    <div class="glow-bg glow-bg-2"></div>
 
+    <div class="app-wrapper">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-text">
+                    <h1 class="minimalist-title">SAVINGS PLANNER</h1>
+                </div>
+            </div>
+            <div class="header-actions">
+                <label class="theme-switch" for="theme-toggle" title="Toggle dark theme">
+                    <i data-lucide="moon" class="theme-icon theme-icon-dark"></i>
+                    <i data-lucide="sun" class="theme-icon theme-icon-light"></i>
+                    <span class="theme-knob"></span>
+                </label>
+                <div class="date-display" id="current-date">
+                    <i data-lucide="calendar"></i>
+                    <span>Loading date...</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">N</div>
+                    <div class="user-info">
+                        <p class="user-name">Premium User</p>
+                        <p class="user-rank">Elite Tier</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="dashboard-centered">
+            
+            <!-- PIGGY BANK WIDGET (LUXURY GLASS) -->
+            <div class="piggy-bank-container">
+                <div class="piggy-bank-glass">
+                    <div class="piggy-bank-slot"></div>
+                    <div class="piggy-bank-coin"></div>
+                    
+                    <!-- Premium CSS Piggy Bank Model -->
+                    <div class="piggy-bank-illustration">
+                        <div class="piggy-body">
+                            <div class="piggy-ear"></div>
+                            <div class="piggy-eye"></div>
+                            <div class="piggy-snout"></div>
+                            <div class="piggy-tail"></div>
+                            <div class="piggy-leg-1"></div>
+                            <div class="piggy-leg-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="piggy-bank-info">
+                        <p class="piggy-label">TOTAL SAVINGS</p>
+                        <h2 class="piggy-amount" id="card-total-balance">฿ 0.00</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INCOME & EXPENSE MINI WIDGETS -->
+            <div class="stats-grid">
+                <div class="stat-card stat-income">
+                    <div class="stat-icon-wrapper">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Income</span>
+                        <h3 class="stat-amount" id="stat-income-val">฿ 0.00</h3>
+                    </div>
+                </div>
+                <div class="stat-card stat-expense">
+                    <div class="stat-icon-wrapper">
+                        <i data-lucide="trending-down"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Expense</span>
+                        <h3 class="stat-amount" id="stat-expense-val">฿ 0.00</h3>
+                    </div>
+                </div>
+            </div>
+
+        </main>
     </div>
-    <script src="/static/script.js"></script>
+
+    <!-- FLOATING QUICK ACTIONS BAR -->
+    <div class="quick-actions-bar">
+        <button class="action-btn" id="btn-open-add">
+            <i data-lucide="plus-circle"></i>
+            <span>Add Transaction</span>
+        </button>
+        <button class="action-btn" id="btn-open-history">
+            <i data-lucide="history"></i>
+            <span>Recent Activity</span>
+        </button>
+    </div>
+
+    <!-- POPUP MODAL 1: ADD TRANSACTION -->
+    <div class="modal-overlay" id="modal-add">
+        <div class="modal-card glass-panel">
+            <button class="modal-close" id="btn-close-add" aria-label="Close modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="panel-header">
+                <div class="panel-title-group">
+                    <i data-lucide="plus-circle" class="title-icon"></i>
+                    <h2>Add Transaction</h2>
+                </div>
+                <p class="panel-subtitle">Record your incomes and expenses</p>
+            </div>
+
+            <form id="transaction-form">
+                <!-- Type selector (segmented control) -->
+                <div class="form-group">
+                    <label class="form-label">Transaction Type</label>
+                    <div class="segmented-control">
+                        <input type="radio" id="type-income" name="type" value="income" checked>
+                        <label for="type-income" class="segment-btn">
+                            <i data-lucide="arrow-up-right"></i> Income
+                        </label>
+                        
+                        <input type="radio" id="type-expense" name="type" value="expense">
+                        <label for="type-expense" class="segment-btn">
+                            <i data-lucide="arrow-down-left"></i> Expense
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Amount input -->
+                <div class="form-group">
+                    <label for="amount" class="form-label">Amount (฿)</label>
+                    <div class="input-wrapper amount-wrapper">
+                        <span class="currency-symbol">฿</span>
+                        <input type="number" id="amount" name="amount" placeholder="0.00" step="0.01" min="0.01" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <!-- Category input -->
+                    <div class="form-group">
+                        <label for="category" class="form-label">Category</label>
+                        <div class="select-wrapper">
+                            <select id="category" name="category" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Salary">Salary (เงินเดือน)</option>
+                                <option value="Investment">Investment (การลงทุน)</option>
+                                <option value="Food">Food (อาหาร)</option>
+                                <option value="Travel">Travel (การเดินทาง)</option>
+                                <option value="Shopping">Shopping (ช้อปปิ้ง)</option>
+                                <option value="Utilities">Utilities (ค่าสาธารณูปโภค)</option>
+                                <option value="Others">Others (อื่นๆ)</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <!-- Date input -->
+                    <div class="form-group">
+                        <label for="date" class="form-label">Date & Time</label>
+                        <input type="datetime-local" id="date" name="date">
+                    </div>
+                </div>
+
+                <!-- Note input -->
+                <div class="form-group">
+                    <label for="note" class="form-label">Note (Optional)</label>
+                    <textarea id="note" name="note" placeholder="Write details here..." rows="2" maxlength="150" autocomplete="off"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>Record Transaction</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL 2: RECENT ACTIVITY -->
+    <div class="modal-overlay" id="modal-history">
+        <div class="modal-card modal-history glass-panel">
+            <button class="modal-close" id="btn-close-history" aria-label="Close modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="panel-header flex-header">
+                <div>
+                    <div class="panel-title-group">
+                        <i data-lucide="history" class="title-icon"></i>
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <p class="panel-subtitle">Your transaction history</p>
+                </div>
+                <!-- Mock DB Banner -->
+                <div class="mock-badge" title="This application runs locally using your web browser. No external API is connected.">
+                    <i data-lucide="shield-check"></i>
+                    <span>Offline Mock Active</span>
+                </div>
+            </div>
+
+            <!-- FILTER TABS -->
+            <div class="filter-tabs" id="filter-tabs">
+                <input type="radio" id="filter-all" name="filter-state" value="all" checked>
+                <label for="filter-all" class="tab-btn" data-filter="all">
+                    <span>All</span>
+                    <span class="badge-count" id="count-all">0</span>
+                </label>
+
+                <input type="radio" id="filter-income" name="filter-state" value="income">
+                <label for="filter-income" class="tab-btn" data-filter="income">
+                    <span>Income</span>
+                    <span class="badge-count" id="count-income">0</span>
+                </label>
+
+                <input type="radio" id="filter-expense" name="filter-state" value="expense">
+                <label for="filter-expense" class="tab-btn" data-filter="expense">
+                    <span>Expense</span>
+                    <span class="badge-count" id="count-expense">0</span>
+                </label>
+            </div>
+
+            <!-- Category Pills (แยกประเภท) -->
+            <div class="category-pills-container">
+                <span class="category-pills-label">Quick Summary (แยกประเภท)</span>
+                <div class="category-pills" id="category-pills-list">
+                    <span class="category-pill" data-category="Salary">Salary</span>
+                    <span class="category-pill" data-category="Investment">Investment</span>
+                    <span class="category-pill" data-category="Food">Food</span>
+                    <span class="category-pill" data-category="Travel">Travel</span>
+                    <span class="category-pill" data-category="Shopping">Shopping</span>
+                    <span class="category-pill" data-category="Utilities">Utilities</span>
+                    <span class="category-pill" data-category="Others">Others</span>
+                </div>
+            </div>
+
+            <!-- TRANSACTION LIST -->
+            <div class="transaction-list-wrapper">
+                <div id="show-transactions" class="transaction-list">
+                    <!-- Items rendered via script.js -->
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-icon-glow">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <h3>No transactions yet</h3>
+                    <p>Fill out the Add Transaction form to start tracking your balance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        </main>
+    </div>
+
+    <!-- Script configuration -->
+    <script type="module" src="/static/script.js"></script>
+    <script>
+        // Restores and persists theme selection state using localStorage without changing script.js
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                if (localStorage.getItem('theme_preference') === 'dark') {
+                    themeToggle.checked = true;
+                }
+                themeToggle.addEventListener('change', () => {
+                    localStorage.setItem('theme_preference', themeToggle.checked ? 'dark' : 'light');
+                });
+            }
+        });
+    </script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 
+
 import sqlite3
 import sys
 from datetime import datetime
@@ -7,7 +8,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding='utf-8')
 # creat table when no file
 
-def init_db():
+def check_db():
     conn = sqlite3.connect("wallet.db")
     cursor = conn.cursor()
     cursor.execute('''
@@ -21,7 +22,15 @@ def init_db():
             )''')
     conn.commit()
     conn.close()
-    print("system :  data is saved")
+    
+        
+        
+    
+        
+    return {"status":"success","message":"Database checked successfully"}
+
+
+    
 
 
 # add transaction
@@ -37,19 +46,19 @@ def add_transaction(t_type,amount,category,note=""):
     conn.commit()
     conn.close()
 
-    print('transactions have saved')
-
-
-def view_transaction():
-    conn = sqlite3.connect('wallet.db')
-    cursor = conn.cursor()
-    cursor.execute('''SELECT * FROM transactions''')
-    rows = cursor.fetchall()
-
-    for row in rows:
-        print(row)
     
-    conn.close()
+
+
+# def view_transaction():
+#     conn = sqlite3.connect('wallet.db')
+#     cursor = conn.cursor()
+#     cursor.execute('''SELECT * FROM transactions''')
+#     rows = cursor.fetchall()
+
+#     for row in rows:
+#         print(row)
+    
+#     conn.close()
 
 def get_balance():
     conn = sqlite3.connect('wallet.db')
@@ -75,67 +84,51 @@ def get_balance():
 
 
 
-if __name__ == '__main__':
-    init_db()
+
     
-    while True:
-        print('wellcome to wallet app')
-        print('1.add transaction ')
-        print('2.view transaction')
-        print('3.get balance')
-        print('4.exit')
-        try:
-            choice = input('please choice 1-4: ')
-        except:
-            print('invalid input please choose between 1-4 ')
-            continue
-
-        if choice == "1":
-            
-            while True:
-                t_type = input('income or expense: ')
-
-                if t_type == "income" or t_type == "expense":
-                    break
-                else:
-                    print("invalid input")
-            while True:
-                try:
-                    amount = float(input("enter amount: "))
-                except:
-                    print("invalid input")
-                    continue
-                if amount > 0:
-                    break
-                else:
-                    print("amount must be grater than 0")
-                    
-            
-
-            
-            category = input('enter category: ')
-            note = input("note: ")
-
-            add_transaction(t_type,amount,category,note)
-
-        elif choice == "2":
-            view_transaction()
-        elif choice == "3":
-            print("the total balance is : ",get_balance())
-
-
-        elif choice == "4":
-            break
+ 
         
-def get_all_transactions():
+def get_all_transactions(t_type=None):
     conn = sqlite3.connect('wallet.db')
     cursor = conn.cursor()
-    cursor.execute('''SELECT * FROM transactions''')
+    if t_type and t_type != 'all':
+        cursor.execute('''SELECT * FROM transactions WHERE type = ?''', (t_type,))
+    else:
+        cursor.execute('''SELECT * FROM transactions''')
     rows = cursor.fetchall()
     conn.close()
     return rows
-    
 
-            
-            
+
+def get_all_balance():
+    conn = sqlite3.connect('wallet.db')
+    cursor = conn.cursor()
+    cursor.execute('''SELECT 
+    (SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'income'),
+    (SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'expense')
+
+     ''')
+    result = cursor.fetchone()
+    
+    conn.close()
+    total_income = result[0]
+    total_expense = result[1]
+    total_balance = total_income - total_expense
+    return {
+        "total_income": total_income,
+        "total_expense": total_expense,
+        "total_balance": total_balance
+    }
+
+
+def delete_transaction(t_id: int):
+    conn = sqlite3.connect('wallet.db')
+    cursor = conn.cursor()
+    cursor.execute('''DELETE FROM transactions WHERE id = ?''', (t_id,))
+    conn.commit()
+    conn.close()
+
+
+
+
         
