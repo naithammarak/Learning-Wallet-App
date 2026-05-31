@@ -8,7 +8,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding='utf-8')
 # creat table when no file
 
-def init_db():
+def check_db():
     conn = sqlite3.connect("wallet.db")
     cursor = conn.cursor()
     cursor.execute('''
@@ -22,7 +22,15 @@ def init_db():
             )''')
     conn.commit()
     conn.close()
-    print("system :  data is saved")
+    
+        
+        
+    
+        
+    return {"status":"success","message":"Database checked successfully"}
+
+
+    
 
 
 # add transaction
@@ -38,7 +46,7 @@ def add_transaction(t_type,amount,category,note=""):
     conn.commit()
     conn.close()
 
-    print('transactions have saved')
+    
 
 
 def view_transaction():
@@ -76,8 +84,7 @@ def get_balance():
 
 
 
-if __name__ == '__main__':
-    init_db()
+
     
  
         

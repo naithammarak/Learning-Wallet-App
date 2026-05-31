@@ -1,3 +1,5 @@
+import { tab_state } from "./script.js";
+
 export async function loadTransactions(){
     
     const response = await fetch("/api/transactions");
@@ -12,6 +14,12 @@ export async function loadTransactions(){
         const category = row[3];
         const date = row[4];
         const note = row[5];
+
+        const filter_type = tab_state();
+        if (filter_type === "income"){
+            const hide_transactions = document.getElementById("transactions-bar");
+            
+        }
 
         
 

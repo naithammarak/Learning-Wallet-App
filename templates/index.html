@@ -118,7 +118,7 @@
                         <p class="panel-subtitle">Record your incomes and expenses</p>
                     </div>
 
-                    <form id="transaction-form" onsubmit="handleFormSubmit(event)">
+                    <form id="transaction-form" >
                         <!-- Type selector (segmented control) -->
                         <div class="form-group">
                             <label class="form-label">Transaction Type</label>
@@ -170,7 +170,13 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">
+                        <!-- Note input -->
+                        <div class="form-group">
+                            <label for="note" class="form-label">Note (Optional)</label>
+                            <textarea id="note" name="note" placeholder="Write details here..." rows="2" maxlength="150" autocomplete="off"></textarea>
+                        </div>
+
+                        <button  type="submit" class="btn btn-primary">
                             <span>Record Transaction</span>
                             <i data-lucide="arrow-right"></i>
                         </button>
@@ -197,16 +203,16 @@
                 </div>
 
                 <!-- FILTER TABS -->
-                <div class="filter-tabs">
-                    <button class="tab-btn active" onclick="filterTransactions(event, 'all')">
+                <div class="filter-tabs" id = "filter-tabs">
+                    <button class="tab-btn active" data-filter = "all">
                         <span>All</span>
                         <span class="badge-count" id="count-all">0</span>
                     </button>
-                    <button class="tab-btn" onclick="filterTransactions(event, 'income')">
+                    <button class="tab-btn"data-filter = "income" >
                         <span>Income</span>
                         <span class="badge-count" id="count-income">0</span>
                     </button>
-                    <button class="tab-btn" onclick="filterTransactions(event, 'expense')">
+                    <button class="tab-btn" data-filter = "expense" >
                         <span>Expense</span>
                         <span class="badge-count" id="count-expense">0</span>
                     </button>
